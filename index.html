@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 시대, 웅진의 다음 10년</title>
+  <style>
+    :root {
+      --bg-main: #ffffff;
+      --bg-soft: #fff7d1;
+      --bg-card: #fafafa;
+      --accent: #ffc107;
+      --accent-dark: #ffb300;
+      --text-main: #222222;
+      --text-sub: #555555;
+      --border-soft: #e5e5e5;
+      --nav-height: 64px;
+      --max-width: 1080px;
+      --shadow-soft: 0 12px 30px rgba(0, 0, 0, 0.06);
+      --radius-lg: 18px;
+      --radius-sm: 10px;
+      --transition-fast: 0.25s ease-out;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* 상단 네비게이션 */
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+      z-index: 1000;
+    }
+
+    .nav-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 18px;
+      font-size: 14px;
+    }
+
+    nav li a {
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: background var(--transition-fast),
+        color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    nav li a:hover {
+      background: var(--accent);
+      color: #000;
+      transform: translateY(-1px);
+    }
+
+    main {
+      padding-top: calc(var(--nav-height) + 24px);
+    }
+
+    /* 공통 섹션 스타일 */
+
+    section {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 48px 20px;
+    }
+
+    .section-header {
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    h1,
+    h2,
+    h3 {
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: 26px;
+      margin-bottom: 4px;
+    }
+
+    .section-subtitle {
+      color: var(--text-sub);
+      font-size: 14px;
+    }
+
+    /* Hero 섹션 */
+
+    #hero {
+      padding-top: 56px;
+      padding-bottom: 40px;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.6fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-main {
+      background: var(--bg-soft);
+      border-radius: 26px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fff;
+      font-size: 11px;
+      color: var(--text-sub);
+      margin-bottom: 14px;
+    }
+
+    .hero-tag-pill {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .hero-title {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      color: var(--text-sub);
+      margin-bottom: 20px;
+    }
+
+    .hero-quote {
+      border-left: 3px solid var(--accent);
+      padding-left: 14px;
+      font-size: 14px;
+      color: var(--text-main);
+      margin-bottom: 18px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-meta-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .hero-badge {
+      position: absolute;
+      right: 24px;
+      top: 24px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.78);
+      color: #fff;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-badge span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #000;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .hero-side {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero-chip {
+      padding: 10px 14px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      font-size: 13px;
+    }
+
+    .hero-chip-title {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-bottom: 3px;
+    }
+
+    .hero-chip strong {
+      font-weight: 600;
+    }
+
+    /* 카드 그리드 */
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    .card {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      padding: 18px 18px 16px;
+      background: #ffffff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+        background var(--transition-fast);
+      font-size: 13px;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.06);
+      background: #fffef7;
+    }
+
+    .card-title {
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .card-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+
+    .card-tag-pill {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    /* Before / After */
+
+    .ba-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    .ba-card {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      padding: 20px 18px 18px;
+      background: var(--bg-card);
+      font-size: 13px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ba-card.badge-before::before,
+    .ba-card.badge-after::before {
+      content: attr(data-label);
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.75);
+      color: #fff;
+    }
+
+    .ba-card.badge-after {
+      background: var(--bg-soft);
+      box-shadow: var(--shadow-soft);
+      animation: pulse 2.4s infinite;
+    }
+
+    .ba-card h3 {
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .ba-list {
+      list-style: none;
+      padding-left: 0;
+      margin-top: 6px;
+    }
+
+    .ba-list li {
+      position: relative;
+      padding-left: 16px;
+      margin-bottom: 4px;
+    }
+
+    .ba-list li::before {
+      content: "·";
+      position: absolute;
+      left: 4px;
+      color: var(--accent-dark);
+    }
+
+    /* 로드맵 */
+
+    .roadmap {
+      margin-top: 14px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      padding: 18px 18px 14px;
+      background: #ffffff;
+    }
+
+    .roadmap-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .step {
+      border-radius: var(--radius-sm);
+      padding: 12px 12px 10px;
+      background: var(--bg-card);
+      font-size: 12px;
+      border: 1px dashed rgba(0, 0, 0, 0.06);
+    }
+
+    .step-label {
+      font-size: 11px;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+    }
+
+    .step-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    /* 조직문화 섹션 */
+
+    .quote-block {
+      border-left: 4px solid var(--accent);
+      padding-left: 14px;
+      padding-top: 4px;
+      padding-bottom: 4px;
+      background: #fffdfa;
+      border-radius: 0 10px 10px 0;
+      font-size: 14px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.3fr);
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .list-block {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      padding: 16px 16px 12px;
+      background: #ffffff;
+      font-size: 13px;
+    }
+
+    .list-block ul {
+      margin-top: 6px;
+      padding-left: 18px;
+    }
+
+    .list-block li {
+      margin-bottom: 4px;
+    }
+
+    /* 액션 섹션 */
+
+    .action-panel {
+      text-align: center;
+      border-radius: 24px;
+      padding: 26px 20px 24px;
+      background: var(--bg-soft);
+      box-shadow: var(--shadow-soft);
+      margin-top: 16px;
+    }
+
+    .pill-row {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      justify-content: center;
+    }
+
+    .pill {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      background: #ffffff;
+      font-size: 12px;
+    }
+
+    footer {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 16px 20px 36px;
+      font-size: 11px;
+      color: var(--text-sub);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border-top: 1px solid rgba(0, 0, 0, 0.03);
+      margin-top: 10px;
+    }
+
+    /* 애니메이션 & 스크롤 리빌 */
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: translateY(0);
+        box-shadow: var(--shadow-soft);
+      }
+      50% {
+        transform: translateY(-2px);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.09);
+      }
+      100% {
+        transform: translateY(0);
+        box-shadow: var(--shadow-soft);
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 반응형 */
+
+    @media (max-width: 900px) {
+      .hero-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .card-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .ba-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .roadmap-steps {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .two-col {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      header {
+        height: auto;
+      }
+      .nav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+      }
+      main {
+        padding-top: 96px;
+      }
+      nav ul {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <div class="logo">
+        <div class="logo-dot"></div>
+        <span>Woongjin · AI Lecture</span>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#hero">메시지</a></li>
+          <li><a href="#global">글로벌 트렌드</a></li>
+          <li><a href="#cases">웅진 사례</a></li>
+          <li><a href="#roadmap">AI 로드맵</a></li>
+          <li><a href="#culture">일하는 방식</a></li>
+          <li><a href="#action">오늘의 액션</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO 섹션: 회장님 메시지 자리 -->
+    <section id="hero" class="reveal">
+      <div class="hero-inner">
+        <div class="hero-main">
+          <div class="hero-tag">
+            <span class="hero-tag-pill"></span>
+            <span>2026 신년 특강 · AI 활용</span>
+          </div>
+          <h1 class="hero-title">AI 시대, 웅진의 다음 10년</h1>
+          <p class="hero-subtitle">
+            <!-- TODO: 회장님 메시지 수신 후 이 문단만 교체하시면 됩니다. -->
+            “AI는 위기가 아니라, 우리가 더 멀리 도약하기 위한 두 번째 엔진입니다.”
+          </p>
+
+          <div class="hero-quote">
+            <!-- TODO: 실제 회장님 어조로 수정 -->
+            앞으로 10년, 우리는 ‘사람이 잘하는 것’과 ‘AI가 잘하는 것’을 분명히 나누고,
+            둘을 가장 효율적으로 연결하는 기업이 되어야 합니다.
+          </div>
+
+          <div class="hero-meta">
+            <span><span class="hero-meta-dot"></span>대상: 그룹 임원 및 리더</span>
+            <span><span class="hero-meta-dot"></span>주제: AI 활용과 일하는 방식의 변화</span>
+            <span><span class="hero-meta-dot"></span>형식: 인터랙티브 웹 교안</span>
+          </div>
+
+          <div class="hero-badge">
+            <span>AI</span>
+            <span>First Lecture</span>
+          </div>
+        </div>
+
+        <div class="hero-side">
+          <div class="hero-chip">
+            <div class="hero-chip-title">오늘의 질문</div>
+            <strong>“AI가 없던 시절의 방식으로, AI 시대를 버티고 있지는 않은가?”</strong>
+          </div>
+          <div class="hero-chip">
+            <div class="hero-chip-title">이 시간의 목표</div>
+            <div>① AI가 바꾸는 사업 환경을 한눈에 보고,<br />② 웅진의 기회를 함께 상상하며,<br />③ 오늘부터 실천할
+              행동을 합의합니다.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 글로벌 트렌드 -->
+    <section id="global" class="reveal">
+      <div class="section-header">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          GLOBAL AI TRENDS
+        </div>
+        <h2>전 세계를 바꾸고 있는 AI의 3가지 파도</h2>
+        <p class="section-subtitle">
+          숫자보다 중요한 것은, 이 변화가 ‘우리 일’에 어떤 질문을 던지는가입니다.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-tag">
+            <span class="card-tag-pill"></span>
+            생산성 혁명
+          </div>
+          <div class="card-title">반복 업무의 자동화, 판단 업무의 보조</div>
+          <p>
+            전 세계적으로 사무직 업무의 40~60%가 자동화 가능 영역으로 분류되고 있습니다.
+            단순 업무를 줄이는 것에 그치지 않고, 더 좋은 결정을 내리기 위한 ‘두 번째 두뇌’로 활용되고 있습니다.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">
+            <span class="card-tag-pill"></span>
+            초개인화
+          </div>
+          <div class="card-title">모든 고객에게 “나만을 위한” 경험</div>
+          <p>
+            콘텐츠, 교육, 금융, 상조, 물류까지 고객 데이터 기반의 초개인화가 기본값이 되고 있습니다.
+            AI는 한 명, 한 순간, 한 상황 단위로 서비스의 모양을 바꾸고 있습니다.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">
+            <span class="card-tag-pill"></span>
+            AI 팀원
+          </div>
+          <div class="card-title">조직 안에 ‘24시간 팀원’이 생긴다면</div>
+          <p>
+            단순 툴을 넘어, 보고서 작성·코딩·마케팅·고객 응대까지 함께하는 ‘AI 팀원’ 개념이 확산되고 있습니다.
+            이제는 “누가 더 많이 쓰느냐”가 아니라, “어떤 구조로 일에 심어 두었느냐”가 경쟁력이 됩니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 웅진 사례 (가상/템플릿, 나중에 구체화 가능) -->
+    <section id="cases" class="reveal">
+      <div class="section-header">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          WOONGJIN USE CASES
+        </div>
+        <h2>웅진에서 이미 시작된, 혹은 곧 시작될 AI 활용 장면들</h2>
+        <p class="section-subtitle">
+          실제로 ‘어디부터’ 손을 대야 하는지, 구체적인 장면으로 함께 상상합니다.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-tag">
+            <span class="card-tag-pill"></span>
+            예시 ①
+          </div>
+          <div class="card-title">경영 보고서 · 회의자료 생성 보조</div>
+          <p>
+            핵심 숫자와 메모만 입력하면, AI가 초안을 작성하고 담당자가 최종 다듬는 구조.
+            준비 시간은 줄이고, 논의의 깊이는 더해지는 방식입니다.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">
+            <span class="card-tag-pill"></span>
+            예시 ②
+          </div>
+          <div class="card-title">고객 문의 · 민원 응대의 1차 분류</div>
+          <p>
+            AI가 문의 내용을 자동 분류하고, 긴급도와 유형에 따라 담당자에게 전달.
+            단순 반복 응대는 AI가 처리하고, 사람은 중요한 순간에 집중합니다.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">
+            <span class="card-tag-pill"></span>
+            예시 ③
+          </div>
+          <div class="card-title">교육/콘텐츠 추천의 개인화</div>
+          <p>
+            고객·학습자의 이용 패턴, 관심사 데이터를 기반으로,
+            “지금 이 사람에게 가장 도움이 되는 제안”을 자동으로 만들어 주는 구조입니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 로드맵 -->
+    <section id="roadmap" class="reveal">
+      <div class="section-header">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          WOONGJIN AI ROADMAP
+        </div>
+        <h2>전 계열사가 함께 가야 할, 웅진형 AI 로드맵</h2>
+        <p class="section-subtitle">
+          ‘툴 도입’이 아니라 ‘일하는 구조’를 바꾸기 위한 단계별 여정입니다.
+        </p>
+      </div>
+
+      <div class="roadmap">
+        <div class="roadmap-steps">
+          <div class="step">
+            <div class="step-label">Step 1 · 2024~2025</div>
+            <div class="step-title">리터러시 & 실습</div>
+            <div>
+              전 임직원이 최소 1개 이상의 AI 도구를 직접 사용해 보고,
+              자신의 업무에서 쓸 수 있는 지점을 발굴하는 단계.
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-label">Step 2 · 2025~2026</div>
+            <div class="step-title">업무 프로세스에 심기</div>
+            <div>
+              보고, 기획, 마케팅, 고객 응대, 회계 등 주요 프로세스에
+              AI를 ‘정식으로’ 포함시키는 단계. 매뉴얼과 기준을 함께 설계합니다.
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-label">Step 3 · 2026 이후</div>
+            <div class="step-title">AI 팀원 & 자동화</div>
+            <div>
+              특정 조직에는 ‘AI 팀원’을 두고, 반복되는 분석·작성·분류 업무를
+              자동화하는 수준까지 확장합니다. 데이터와 경험이 쌓일수록 속도는 빨라집니다.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Before / After 패널 -->
+      <div class="ba-grid" style="margin-top:24px;">
+        <div class="ba-card badge-before" data-label="Before">
+          <h3>AI 도입 이전의 모습</h3>
+          <ul class="ba-list">
+            <li>보고서 초안 작성에 2~3시간씩 소요</li>
+            <li>각 계열사별로 제각각의 형식과 기준</li>
+            <li>데이터는 있지만, ‘정리할 사람이 부족’</li>
+          </ul>
+        </div>
+        <div class="ba-card badge-after" data-label="After">
+          <h3>AI를 일에 심은 이후의 모습</h3>
+          <ul class="ba-list">
+            <li>핵심 메시지·숫자만 입력하면 초안 자동 생성</li>
+            <li>템플릿과 기준을 공유해 그룹 차원의 일하는 방식 정렬</li>
+            <li>사람은 해석과 판단, 관계에 더 많은 시간을 씁니다.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 조직문화 & 리더 역할 -->
+    <section id="culture" class="reveal">
+      <div class="section-header">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          LEADERSHIP & CULTURE
+        </div>
+        <h2>AI 시대, 리더와 조직문화의 역할</h2>
+        <p class="section-subtitle">
+          “직원들에게 AI를 쓰라고만 하지는 않았는지”라는 질문에서 시작합니다.
+        </p>
+      </div>
+
+      <div class="quote-block">
+        <!-- TODO: 회장님 스타일 문구로 교체 -->
+        AI는 사람을 대체하는 기술이 아니라, 사람의 역할을 다시 정의하는 기술입니다.
+        웅진의 리더십은 “AI를 대신하는 사람”이 아니라 “AI와 함께 더 멀리 가는 팀”을 만드는 데 있습니다.
+      </div>
+
+      <div class="two-col">
+        <div class="list-block">
+          <strong>리더에게 필요한 3가지 질문</strong>
+          <ul>
+            <li>① 우리 팀의 반복 업무는 무엇이며, 어디까지 줄일 수 있는가?</li>
+            <li>② 팀원들이 AI를 ‘안 쓰는 이유’는 무엇인가?</li>
+            <li>③ AI 덕분에 생긴 시간을, 어디에 다시 투자할 것인가?</li>
+          </ul>
+        </div>
+
+        <div class="list-block">
+          <strong>조직문화 관점의 변화 포인트</strong>
+          <ul>
+            <li>· “정답을 아는 사람”에서 “질문을 잘 던지는 팀”으로</li>
+            <li>· 개인기가 아니라, 프로세스와 데이터가 남는 조직</li>
+            <li>· 실패 실험을 빠르게 공유하고, 재사용할 수 있는 문화</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 액션 -->
+    <section id="action" class="reveal">
+      <div class="section-header">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          ACTION
+        </div>
+        <h2>오늘 이 자리 이후, 우리가 함께 합의하고 싶은 것</h2>
+        <p class="section-subtitle">
+          거창한 선언보다, 실제로 움직일 수 있는 ‘작은 약속’이 더 중요합니다.
+        </p>
+      </div>
+
+      <div class="action-panel">
+        <h3>“AI 시대, 웅진이 함께 지킬 세 가지 약속”</h3>
+        <div class="pill-row">
+          <div class="pill">1. 각 조직은 ‘AI 적용 과제’ 최소 1개를 선정한다.</div>
+          <div class="pill">2. 임원·리더는 AI 활용을 ‘보고의 기준’으로 삼는다.</div>
+          <div class="pill">3. 실패한 시도도 기록하고 공유하는 문화를 만든다.</div>
+        </div>
+        <p style="font-size:13px; color:var(--text-sub); margin-top:14px;">
+          이 페이지는 오늘의 특강에서 끝나지 않고,<br />
+          전 계열사가 함께 AI 활용 수준을 끌어올리는 기준점이 될 것입니다.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>© Woongjin Group · AI 활용 특강 웹 교안 (초안)</div>
+    <div>문의: 기획조정실 인사팀</div>
+  </footer>
+
+  <script>
+    // 부드러운 스크롤
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener("click", function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute("href"));
+        if (!target) return;
+        window.scrollTo({
+          top: target.offsetTop - 70,
+          behavior: "smooth",
+        });
+      });
+    });
+
+    // 스크롤 리빌
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.2,
+      }
+    );
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
